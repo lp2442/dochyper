@@ -41,6 +41,31 @@ relationship to the trading master during enrollment.
 8. Revoke or destroy a credential through the product flow, then also remove
    the API agent from Hyperliquid when instructed.
 
+## gHypurr signature feature: adaptive stop protection
+
+Every copied position starts with the original Take-Profit and Stop-Loss from
+the published signal. gHypurr then advances protection at two visible progress
+milestones:
+
+1. **Initial protection:** the original Stop-Loss protects the position as soon
+   as the venue accepts the entry and protective orders.
+2. **Break-even at 50%:** after price travels 50% of the distance from Entry to
+   Take-Profit, the managed stop moves to the account's actual entry price.
+3. **Profit lock at 80%:** after price travels 80% of that distance, the stop
+   moves into profit to protect part of the open gain.
+
+This is milestone-based protection, not a continuously trailing stop. Stop
+movement is one-way: protection can tighten but does not move back to a less
+protective level. The same behavior applies symmetrically to long and short
+positions, and safety management continues while new entries are paused.
+
+<Note>
+Break-even refers to the gross entry price. Exchange fees, funding, market-stop
+slippage, and venue execution can still make the account's net result slightly
+positive or negative. Strategy outcomes shown by AI Trading are not a promise
+of the exact account fill.
+</Note>
+
 ## Why a signal can be held
 
 A copy-ready signal can remain on hold because of signed margin or leverage,
