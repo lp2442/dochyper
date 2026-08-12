@@ -1,0 +1,512 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "gHypurr Public API",
+    "version": "1.0.0",
+    "description": "Read-only access to gHypurr News, Smart Money, Meme Signals, Published AI Signals, and account usage. API keys are created in the authenticated gHypurr account interface.",
+    "license": {
+      "name": "gHypurr API Terms",
+      "url": "https://ghypurr.com/legal/api_terms"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ghypurr.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "GhypurrApiKey": []
+    }
+  ],
+  "tags": [
+    { "name": "News", "description": "Published market-news data." },
+    { "name": "Smart Money", "description": "Public Smart Money wallet research rows." },
+    { "name": "Meme", "description": "Published meme-token alerts." },
+    { "name": "AI Signals", "description": "Already-published, read-only AI signal snapshots." },
+    { "name": "Account", "description": "API usage for the authenticated account." }
+  ],
+  "paths": {
+    "/api/v1/news": {
+      "get": {
+        "operationId": "listNews",
+        "summary": "List news",
+        "description": "Returns a paginated, read-only news dataset. Requires `news:read`.",
+        "tags": ["News"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Offset" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Free-text search." },
+          { "name": "category", "in": "query", "schema": { "type": "string" }, "description": "Category filter." },
+          { "name": "symbol", "in": "query", "schema": { "type": "string" }, "description": "Related symbol filter." },
+          { "name": "market", "in": "query", "schema": { "type": "string" }, "description": "Related market filter." },
+          { "name": "source", "in": "query", "schema": { "type": "string" }, "description": "Source filter." },
+          { "name": "filter", "in": "query", "schema": { "type": "string" }, "description": "Published feed filter." },
+          { "name": "kind", "in": "query", "schema": { "type": "string" }, "description": "Published item-kind filter." }
+        ],
+        "responses": {
+          "200": {
+            "description": "News page.",
+            "headers": {
+              "X-RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "X-RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NewsPage" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/api/v1/smart-wallets": {
+      "get": {
+        "operationId": "listSmartWallets",
+        "summary": "List Smart Money wallets",
+        "description": "Returns the paginated Smart Money list projection. Requires `smart-wallets:read`.",
+        "tags": ["Smart Money"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Offset" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Search a wallet or public display name." },
+          {
+            "name": "lane",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["all", "ready", "hot", "tracking", "makers", "whale"],
+              "default": "all"
+            },
+            "description": "Public list lane. Unsupported values normalize to `all`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Smart Money page.",
+            "headers": {
+              "X-RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "X-RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SmartWalletPage" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/api/v1/meme-signals": {
+      "get": {
+        "operationId": "listMemeSignals",
+        "summary": "List Meme Signals",
+        "description": "Returns published meme-token alerts. Requires `meme:read`.",
+        "tags": ["Meme"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Offset" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Meme Signal page.",
+            "headers": {
+              "X-RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "X-RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MemeSignalPage" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/api/v1/ai-signals": {
+      "get": {
+        "operationId": "listPublishedAiSignals",
+        "summary": "List Published AI Signals",
+        "description": "Returns an already-published signal snapshot. It does not invoke a model or submit an order. Requires `ai-signals:read`.",
+        "tags": ["AI Signals"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Offset" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published AI Signal page.",
+            "headers": {
+              "X-RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "X-RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "X-Request-ID": { "$ref": "#/components/headers/RequestId" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AiSignalPage" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "operationId": "getApiUsage",
+        "summary": "Get API usage",
+        "description": "Returns account-level API usage for the current entitlement period. Any active gHypurr API key can authenticate this endpoint.",
+        "tags": ["Account"],
+        "responses": {
+          "200": {
+            "description": "Current plan and usage.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UsageResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "GhypurrApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque API key",
+        "description": "Create a scoped key at https://ghypurr.com/account/api-keys. Never place a real key in documentation or client-side source."
+      }
+    },
+    "parameters": {
+      "Offset": {
+        "name": "offset",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 0, "default": 0 },
+        "description": "Zero-based row offset. Invalid negative values normalize to zero."
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 },
+        "description": "Rows per page. Values are normalized to the range 1-100."
+      }
+    },
+    "headers": {
+      "RateLimitLimit": {
+        "description": "Account request limit used for this reservation.",
+        "schema": { "type": "integer" }
+      },
+      "RateLimitRemaining": {
+        "description": "Remaining calls in the applicable account quota pool after this successful response.",
+        "schema": { "type": "integer" }
+      },
+      "RequestId": {
+        "description": "Opaque request identifier for troubleshooting.",
+        "schema": { "type": "string", "format": "uuid" }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "The Bearer API key is absent, malformed, invalid, expired, or inactive.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "Forbidden": {
+        "description": "The key lacks the required scope or the request IP is not allowed.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "RateLimited": {
+        "description": "The account quota, request rate, or concurrency limit has been reached.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "Unavailable": {
+        "description": "A required API service is temporarily unavailable.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error", "message"],
+        "properties": {
+          "error": { "type": "string", "example": "invalid_api_key" },
+          "message": { "type": "string", "example": "API key is invalid or inactive" }
+        }
+      },
+      "StandardPagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offset", "limit", "total", "returned", "hasMore"],
+        "properties": {
+          "offset": { "type": "integer", "minimum": 0 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "total": { "type": "integer", "minimum": 0 },
+          "returned": { "type": "integer", "minimum": 0 },
+          "hasMore": { "type": "boolean" }
+        }
+      },
+      "NewsPagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offset", "limit", "returned", "nextOffset", "hasMore"],
+        "properties": {
+          "offset": { "type": "integer", "minimum": 0 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "returned": { "type": "integer", "minimum": 0 },
+          "nextOffset": { "type": "integer", "minimum": 0 },
+          "hasMore": { "type": "boolean" }
+        }
+      },
+      "NewsItem": {
+        "type": "object",
+        "required": ["id", "headline", "symbols", "markets", "badges", "observedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "clusterId": { "type": ["string", "null"] },
+          "headline": { "type": "string" },
+          "source": { "type": ["string", "null"] },
+          "sourceDomain": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"], "format": "uri" },
+          "category": { "type": ["string", "null"] },
+          "kind": { "type": ["string", "null"] },
+          "lane": { "type": ["string", "null"] },
+          "symbols": { "type": "array", "items": { "type": "string" } },
+          "markets": { "type": "array", "items": { "type": "string" } },
+          "badges": { "type": "array", "items": { "type": "string" } },
+          "heatScore": { "type": ["number", "null"] },
+          "observedAt": { "type": "string", "format": "date-time" },
+          "coverage": { "description": "Public coverage metadata for the item." }
+        }
+      },
+      "NewsPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["generatedAt", "rows", "pagination"],
+        "properties": {
+          "generatedAt": { "type": ["string", "null"], "format": "date-time" },
+          "rows": { "type": "array", "items": { "$ref": "#/components/schemas/NewsItem" } },
+          "pagination": { "$ref": "#/components/schemas/NewsPagination" }
+        }
+      },
+      "Counts": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ready", "tracking", "makers", "cohort"],
+        "properties": {
+          "ready": { "type": "integer", "minimum": 0 },
+          "tracking": { "type": "integer", "minimum": 0 },
+          "makers": { "type": "integer", "minimum": 0 },
+          "cohort": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "SmartWalletSkill": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "score"],
+        "properties": {
+          "key": { "type": "string" },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      },
+      "SmartWalletRow": {
+        "type": "object",
+        "required": ["wallet", "lane", "gateStatus", "gateKind", "gateReason", "classification", "closedTrades", "observedAt", "equitySpark", "activeCoins", "skills"],
+        "properties": {
+          "wallet": { "type": "string", "description": "Public wallet address." },
+          "displayName": { "type": ["string", "null"] },
+          "lane": { "type": "string" },
+          "gateStatus": { "type": "string" },
+          "gateKind": { "type": "string" },
+          "gateReason": { "type": "string" },
+          "classification": { "type": "string" },
+          "smartScore": { "type": ["number", "null"] },
+          "hotScore": { "type": ["number", "null"] },
+          "closedTrades": { "type": "integer", "minimum": 0 },
+          "tradingVolumeUsd": { "type": ["number", "null"] },
+          "pnlUsd": { "type": ["number", "null"] },
+          "winRate": { "type": ["number", "null"] },
+          "riskScore": { "type": ["number", "null"] },
+          "riskLevel": { "type": ["string", "null"] },
+          "timing": { "type": ["number", "null"] },
+          "copyTradeDifficulty": { "type": ["number", "null"] },
+          "coverage": { "description": "Public evidence-coverage metadata." },
+          "observedAt": { "type": "string", "format": "date-time" },
+          "equitySpark": { "type": "array", "items": { "type": "number" } },
+          "activeCoins": { "type": "array", "items": { "type": "string" } },
+          "skills": { "type": "array", "items": { "$ref": "#/components/schemas/SmartWalletSkill" } }
+        }
+      },
+      "SmartWalletPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["generatedAt", "degraded", "lane", "q", "total", "offset", "limit", "hasMore", "counts", "rows"],
+        "properties": {
+          "generatedAt": { "type": "string", "format": "date-time" },
+          "degraded": { "type": "boolean" },
+          "lane": { "type": "string" },
+          "q": { "type": ["string", "null"] },
+          "total": { "type": "integer", "minimum": 0 },
+          "offset": { "type": "integer", "minimum": 0 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "hasMore": { "type": "boolean" },
+          "counts": { "$ref": "#/components/schemas/Counts" },
+          "rows": { "type": "array", "items": { "$ref": "#/components/schemas/SmartWalletRow" } }
+        }
+      },
+      "MemeSignal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alertId", "chain", "tokenAddress", "symbol", "name", "score", "tier", "marketCapUsd", "liquidityUsd", "volumeUsd", "smartNetBuyEth", "priceUsd", "postedAt"],
+        "properties": {
+          "alertId": { "type": "string" },
+          "chain": { "type": "string" },
+          "tokenAddress": { "type": "string" },
+          "symbol": { "type": "string" },
+          "name": { "type": ["string", "null"] },
+          "score": { "type": ["number", "null"] },
+          "tier": { "type": ["string", "null"] },
+          "marketCapUsd": { "type": ["number", "null"] },
+          "liquidityUsd": { "type": ["number", "null"] },
+          "volumeUsd": { "type": ["number", "null"] },
+          "smartNetBuyEth": { "type": ["number", "null"] },
+          "priceUsd": { "type": ["number", "null"] },
+          "postedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "MemeSignalPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["generatedAt", "rows", "pagination"],
+        "properties": {
+          "generatedAt": { "type": "string", "format": "date-time" },
+          "rows": { "type": "array", "items": { "$ref": "#/components/schemas/MemeSignal" } },
+          "pagination": { "$ref": "#/components/schemas/StandardPagination" }
+        }
+      },
+      "SignalValidator": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["allowed", "score", "reasonCodes", "finalAction"],
+        "properties": {
+          "allowed": { "type": ["boolean", "null"] },
+          "score": { "type": ["number", "null"] },
+          "reasonCodes": { "type": "array", "items": { "type": "string" } },
+          "finalAction": { "type": ["string", "null"] }
+        }
+      },
+      "SignalQuality": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["publishable", "grade", "ageSeconds", "freshness", "checks"],
+        "properties": {
+          "publishable": { "type": "boolean" },
+          "grade": { "type": "string", "enum": ["A", "B", "C", "REJECT"] },
+          "ageSeconds": { "type": "number", "minimum": 0 },
+          "freshness": { "type": "string", "enum": ["live", "delayed", "stale"] },
+          "checks": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "DualAiSummary": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "analyst": { "type": "string" },
+          "arbiter": { "type": "string" },
+          "verdict": { "type": "string" },
+          "confidence": { "type": "number" }
+        },
+        "description": "Optional published summary fields. No model internals are exposed."
+      },
+      "AiSignal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "timestamp", "asset", "action", "confidence", "riskReward", "entryPrice", "tpPrice", "slPrice", "rationale", "status", "validator", "quality", "assetClass", "screenerScore", "regime", "dualAi"],
+        "properties": {
+          "id": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "asset": { "type": "string" },
+          "action": { "type": "string" },
+          "confidence": { "type": "number" },
+          "riskReward": { "type": ["number", "null"] },
+          "entryPrice": { "type": "number" },
+          "tpPrice": { "type": ["number", "null"] },
+          "slPrice": { "type": ["number", "null"] },
+          "rationale": { "type": "string" },
+          "status": { "type": "string" },
+          "validator": { "$ref": "#/components/schemas/SignalValidator" },
+          "quality": { "$ref": "#/components/schemas/SignalQuality" },
+          "assetClass": { "type": "string", "enum": ["crypto", "stock", "commodity", "index", "fx", "other"] },
+          "screenerScore": { "type": ["number", "null"] },
+          "regime": { "type": ["string", "null"] },
+          "dualAi": { "$ref": "#/components/schemas/DualAiSummary" }
+        }
+      },
+      "AiSignalPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["generatedAt", "source", "mode", "rows", "pagination"],
+        "properties": {
+          "generatedAt": { "type": ["string", "null"], "format": "date-time" },
+          "source": { "type": "string", "const": "published-signal-snapshot" },
+          "mode": { "type": "string", "const": "read-only" },
+          "rows": { "type": "array", "items": { "$ref": "#/components/schemas/AiSignal" } },
+          "pagination": { "$ref": "#/components/schemas/StandardPagination" }
+        }
+      },
+      "UsageBucket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["used", "limit", "remaining"],
+        "properties": {
+          "used": { "type": "integer", "minimum": 0 },
+          "limit": { "type": "integer", "minimum": 0 },
+          "remaining": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["periodStartedAt", "periodEndsAt", "data", "aiSignals"],
+        "properties": {
+          "periodStartedAt": { "type": "string", "format": "date-time" },
+          "periodEndsAt": { "type": "string", "format": "date-time" },
+          "data": { "$ref": "#/components/schemas/UsageBucket" },
+          "aiSignals": { "$ref": "#/components/schemas/UsageBucket" }
+        }
+      },
+      "UsageResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["plan", "usage"],
+        "properties": {
+          "plan": { "type": "string", "enum": ["pro", "elite"] },
+          "usage": { "$ref": "#/components/schemas/Usage" }
+        }
+      }
+    }
+  }
+}

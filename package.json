@@ -1,0 +1,14 @@
+{
+  "name": "ghypurr-public-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public Mintlify documentation for gHypurr.",
+  "scripts": {
+    "validate:openapi": "redocly lint openapi/ghypurr-v1.json",
+    "validate:mintlify": "mint validate"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.46.1",
+    "mint": "4.2.797"
+  }
+}

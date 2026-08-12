@@ -1,0 +1,55 @@
+---
+title: "Copy Trade"
+description: "Set up and control gHypurr copy trading safely."
+---
+
+Copy Trade evaluates newly published eligible AI entries against limits signed
+for one account. It does not modify the AI Trading model and does not guarantee
+that every signal becomes a fill.
+
+## Before setup
+
+- Confirm your account has access to the desired copy-trading mode.
+- Accept the current Terms, Privacy, Risk, and Copy-trade disclosures.
+- Use a supported Hyperliquid account and a dedicated API agent.
+- Fund the trading master with enough usable collateral for the selected fixed
+  margin and fees.
+- Decide the per-entry margin, leverage, daily cap, and other limits shown in
+  the signed policy.
+
+## Account roles
+
+- The **gHypurr control wallet** signs the setup and control actions.
+- The **Hyperliquid trading master** holds the trading account and collateral.
+- The **Hyperliquid API agent** is a dedicated trading credential authorized by
+  the master. It is not a withdrawal or transfer key.
+
+The control wallet and trading master can be the same address or different
+addresses where the setup supports it. The product verifies the API agent's
+relationship to the trading master during enrollment.
+
+## Setup and operation
+
+1. Open Copy Trade and choose the public limits shown in the setup.
+2. Select the control wallet and provide the dedicated API-agent information
+   only inside the secure product flow.
+3. Review the exact policy before signing.
+4. Complete verification and check the account status.
+5. Use **Start** to allow new eligible entries.
+6. Use **Pause** to block new entries while preserving safety management.
+7. Use **Emergency Flatten** only when you intend to close managed exposure.
+8. Revoke or destroy a credential through the product flow, then also remove
+   the API agent from Hyperliquid when instructed.
+
+## Why a signal can be held
+
+A copy-ready signal can remain on hold because of signed margin or leverage,
+daily limits, occupied positions, account risk, stale entry conditions,
+slippage, insufficient collateral, market availability, or venue rejection.
+The system does not silently reduce a fixed-margin policy to a smaller trade.
+
+<Warning>
+Never paste an API-agent private key into chat or send it to a person. If a key
+may have been exposed, pause safely, rotate or revoke it, and complete the
+product's credential-destruction flow.
+</Warning>

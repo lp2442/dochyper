@@ -1,0 +1,26 @@
+---
+title: "Meme Signals"
+description: "Read high-risk meme-token alerts and their public market fields."
+---
+
+Meme Signals is a research feed for newly observed meme-token activity. Alerts
+can contain chain, token address, symbol, name, score, tier, market cap,
+liquidity, volume, observed smart-net-buy context, price, and publication time.
+
+## How to use an alert
+
+1. Verify the chain and token address before opening any external market.
+2. Review liquidity and volume relative to the intended position size.
+3. Treat market cap and price as time-sensitive snapshots.
+4. Use the score and tier only as compact research context.
+5. Check contract, ownership, transfer, tax, liquidity, and concentration risk
+   independently before interacting with a token.
+
+<Warning>
+Meme tokens are highly speculative and may have extreme volatility, thin
+liquidity, malicious contracts, or rapid liquidity removal. Alerts are for
+research only and are never financial advice.
+</Warning>
+
+Developers can retrieve published alerts through
+[`GET /api/v1/meme-signals`](/developers/overview#available-endpoints).

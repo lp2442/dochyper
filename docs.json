@@ -1,0 +1,190 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "palm",
+  "name": "gHypurr Documentation",
+  "description": "Public product guides and developer API reference for gHypurr.",
+  "colors": {
+    "primary": "#14B8A6",
+    "light": "#5EEAD4",
+    "dark": "#0F766E"
+  },
+  "logo": {
+    "light": "/assets/ghypurr-logo.png",
+    "dark": "/assets/ghypurr-logo.png",
+    "href": "https://ghypurr.com"
+  },
+  "favicon": "/assets/ghypurr-logo.png",
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "decoration": "gradient"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs",
+    "codeblocks": "dark"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Open gHypurr",
+        "href": "https://ghypurr.com"
+      },
+      {
+        "label": "Manage API keys",
+        "href": "https://ghypurr.com/account/api-keys"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Launch app",
+      "href": "https://ghypurr.com"
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "gHypurr",
+            "href": "https://ghypurr.com"
+          },
+          {
+            "label": "API keys",
+            "href": "https://ghypurr.com/account/api-keys"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://ghypurr.com/pricing"
+          }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Terms",
+            "href": "https://ghypurr.com/legal/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "https://ghypurr.com/legal/privacy"
+          },
+          {
+            "label": "Risk disclosure",
+            "href": "https://ghypurr.com/legal/risk"
+          },
+          {
+            "label": "API terms",
+            "href": "https://ghypurr.com/legal/api_terms"
+          },
+          {
+            "label": "Copy-trade terms",
+            "href": "https://ghypurr.com/legal/copy_trade"
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "openapi": "openapi/ghypurr-v1.json",
+    "playground": {
+      "display": "simple",
+      "proxy": false,
+      "credentials": false
+    },
+    "url": "full",
+    "examples": {
+      "languages": ["bash", "javascript", "python"],
+      "defaults": "required",
+      "prefill": false,
+      "autogenerate": true
+    }
+  },
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "canonical": "https://docs.ghypurr.com"
+    }
+  },
+  "search": {
+    "prompt": "Search gHypurr documentation"
+  },
+  "contextual": {
+    "options": ["copy", "view"]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Getting started",
+            "icon": "rocket",
+            "pages": [
+              "index",
+              "getting-started/quickstart",
+              "getting-started/plans-and-access",
+              "getting-started/security-and-risk",
+              "getting-started/glossary"
+            ]
+          },
+          {
+            "group": "Product guides",
+            "icon": "layout-dashboard",
+            "pages": [
+              "guides/news",
+              "guides/smart-money",
+              "guides/meme-signals",
+              "guides/ai-trading",
+              "guides/copy-trade",
+              "guides/smart-wallet-copy-trading"
+            ]
+          },
+          {
+            "group": "Help and legal",
+            "icon": "circle-help",
+            "pages": [
+              "help/troubleshooting",
+              "help/legal"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer",
+        "icon": "square-terminal",
+        "groups": [
+          {
+            "group": "Start building",
+            "pages": [
+              "developers/overview",
+              "developers/api-keys",
+              "developers/authentication",
+              "developers/pagination",
+              "developers/quotas-and-errors",
+              "developers/examples"
+            ]
+          },
+          {
+            "group": "API reference",
+            "openapi": "openapi/ghypurr-v1.json",
+            "pages": [
+              "GET /api/v1/news",
+              "GET /api/v1/smart-wallets",
+              "GET /api/v1/meme-signals",
+              "GET /api/v1/ai-signals",
+              "GET /api/v1/usage"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
