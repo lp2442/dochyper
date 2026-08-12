@@ -21,9 +21,10 @@ does not collect or proxy API keys.
 
 ## Publishing
 
-Mintlify should be connected to repository `lp2442/hyperliquidtool`, branch
-`doc`. Documentation changes branch from `doc` and merge back into `doc`; this
-branch must never be merged into the application branch.
+Mintlify should be connected to the public documentation-only repository
+`lp2442/dochyper`, branch `doc`, with `/` as the project root. Documentation
+changes stay on `doc`; this repository contains no application branch or
+production source.
 
 For the custom domain, configure the Mintlify project first, add and verify the
 TXT records shown by Mintlify, wait for TLS provisioning, and only then point
